@@ -22,10 +22,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       # 项目是纯静态资源，无需构建；只把要发布的文件挑出来
       - name: Assemble site
@@ -34,6 +34,7 @@ jobs:
           rsync -a \
             --exclude '.git' \
             --exclude '.github' \
+            --exclude '_site' \
             --exclude 'node_modules' \
             --exclude 'scripts' \
             --exclude 'README.md' \
@@ -42,13 +43,21 @@ jobs:
             --exclude '.gitignore' \
             --exclude '.tmp' \
             ./ _site/
-          ls -la _site
+          echo "--- 发布清单 ---"
+          find _site -type f | sort
+          echo "--- 文件数：$(find _site -type f | wc -l)，总大小：$(du -sh _site | cut -f1) ---"
+          test -f _site/index.html
 
+      # 产物名带 run_attempt：重跑失败作业时不会因同名产物冲突而无法恢复
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+          name: github-pages-${{ github.run_attempt }}
+          include-hidden-files: true
 
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
