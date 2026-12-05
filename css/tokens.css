@@ -1,0 +1,230 @@
+/* =========================================================
+   Fancy Note · 设计令牌
+   设计语言：Editorial Ink（纸与墨）
+   —— 暖白纸面 / 墨色文字 / 朱砂点缀 / 衬线标题 / 大量留白
+   ========================================================= */
+
+:root {
+  /* ---------- 色彩：亮色 ---------- */
+  --bg: #f7f5f0;
+  --bg-tint: #efebe3;
+  --surface: #ffffff;
+  --surface-2: #f2efe8;
+  --surface-3: #e8e4db;
+  --ink: #15151a;
+  --ink-2: #55534e;
+  --ink-3: #8b8880;
+  --ink-4: #b5b1a8;
+  --line: rgba(21, 21, 26, 0.085);
+  --line-strong: rgba(21, 21, 26, 0.16);
+
+  --accent: #e5482d;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(229, 72, 45, 0.1);
+  --accent-line: rgba(229, 72, 45, 0.28);
+
+  --ai: #2b4bff;
+  --ai-soft: rgba(43, 75, 255, 0.09);
+  --ai-line: rgba(43, 75, 255, 0.24);
+
+  --gold: #a8761b;
+  --gold-soft: rgba(168, 118, 27, 0.12);
+  --ok: #1c8256;
+  --ok-soft: rgba(28, 130, 86, 0.11);
+  --warn: #b96f00;
+  --warn-soft: rgba(185, 111, 0, 0.12);
+  --danger: #d23127;
+  --danger-soft: rgba(210, 49, 39, 0.1);
+
+  --glass: rgba(255, 255, 255, 0.72);
+  --glass-line: rgba(255, 255, 255, 0.6);
+  --scrim: rgba(21, 21, 26, 0.36);
+
+  --shadow-1: 0 1px 2px rgba(21, 21, 26, 0.04), 0 10px 28px -14px rgba(21, 21, 26, 0.12);
+  --shadow-2: 0 2px 6px rgba(21, 21, 26, 0.05), 0 24px 56px -22px rgba(21, 21, 26, 0.2);
+  --shadow-3: 0 32px 90px -28px rgba(21, 21, 26, 0.42);
+  --shadow-accent: 0 10px 28px -10px rgba(229, 72, 45, 0.5);
+
+  /* ---------- 色彩：暗色 ---------- */
+  --bg-dark: #0b0b0d;
+  --bg-tint-dark: #121214;
+  --surface-dark: #151518;
+  --surface-2-dark: #1d1d21;
+  --surface-3-dark: #27272c;
+  --ink-dark: #f3f1ec;
+  --ink-2-dark: #aba89f;
+  --ink-3-dark: #7a776f;
+  --ink-4-dark: #57544e;
+  --line-dark: rgba(255, 255, 255, 0.085);
+  --line-strong-dark: rgba(255, 255, 255, 0.17);
+  --accent-dark: #ff6a48;
+  --accent-ink-dark: #1a0d09;
+  --accent-soft-dark: rgba(255, 106, 72, 0.14);
+  --accent-line-dark: rgba(255, 106, 72, 0.32);
+  --ai-dark: #7f96ff;
+  --ai-soft-dark: rgba(127, 150, 255, 0.14);
+  --ai-line-dark: rgba(127, 150, 255, 0.3);
+  --gold-dark: #e3b45a;
+  --gold-soft-dark: rgba(227, 180, 90, 0.15);
+  --ok-dark: #47c28b;
+  --ok-soft-dark: rgba(71, 194, 139, 0.14);
+  --warn-dark: #e9a53d;
+  --warn-soft-dark: rgba(233, 165, 61, 0.15);
+  --danger-dark: #ff5f54;
+  --danger-soft-dark: rgba(255, 95, 84, 0.15);
+  --glass-dark: rgba(21, 21, 24, 0.72);
+  --glass-line-dark: rgba(255, 255, 255, 0.07);
+  --scrim-dark: rgba(0, 0, 0, 0.62);
+
+  /* ---------- 字体 ---------- */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text",
+    "Segoe UI", "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Noto Sans SC",
+    "Microsoft YaHei UI", system-ui, sans-serif;
+  --font-display: "New York", "Iowan Old Style", "Palatino Linotype", "Book Antiqua",
+    Georgia, "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Mono", Menlo, Consolas,
+    monospace;
+
+  /* ---------- 字号（流体） ---------- */
+  --text-2xs: 0.6875rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 1.875rem;
+  --text-3xl: clamp(2rem, 8.2vw, 2.75rem);
+  --text-display: clamp(2.25rem, 9.6vw, 3.25rem);
+
+  --leading-tight: 1.12;
+  --leading-snug: 1.32;
+  --leading-normal: 1.56;
+  --leading-relaxed: 1.72;
+
+  --tracking-tight: -0.022em;
+  --tracking-snug: -0.012em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.06em;
+  --tracking-wider: 0.14em;
+
+  /* ---------- 间距 ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 56px;
+  --space-10: 72px;
+
+  --gutter: 20px;
+  --content-max: 680px;
+
+  /* ---------- 圆角 ---------- */
+  --r-xs: 8px;
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-xl: 28px;
+  --r-2xl: 36px;
+  --r-full: 999px;
+
+  /* ---------- 动效 ---------- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.46, 0.64, 1);
+  --ease-snappy: cubic-bezier(0.2, 0.9, 0.1, 1);
+
+  --dur-1: 120ms;
+  --dur-2: 200ms;
+  --dur-3: 320ms;
+  --dur-4: 480ms;
+  --dur-5: 720ms;
+
+  /* ---------- 层级 ---------- */
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-tabbar: 40;
+  --z-fab: 45;
+  --z-layer: 60;
+  --z-toast: 80;
+  --z-boot: 100;
+
+  /* ---------- 布局 ---------- */
+  --tabbar-h: 68px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --view-pad-bottom: calc(var(--tabbar-h) + var(--safe-bottom) + 28px);
+
+  --tap: 44px;
+}
+
+/* =========================================================
+   暗色主题
+   ========================================================= */
+:root[data-theme="dark"] {
+  --bg: var(--bg-dark);
+  --bg-tint: var(--bg-tint-dark);
+  --surface: var(--surface-dark);
+  --surface-2: var(--surface-2-dark);
+  --surface-3: var(--surface-3-dark);
+  --ink: var(--ink-dark);
+  --ink-2: var(--ink-2-dark);
+  --ink-3: var(--ink-3-dark);
+  --ink-4: var(--ink-4-dark);
+  --line: var(--line-dark);
+  --line-strong: var(--line-strong-dark);
+
+  --accent: var(--accent-dark);
+  --accent-ink: var(--accent-ink-dark);
+  --accent-soft: var(--accent-soft-dark);
+  --accent-line: var(--accent-line-dark);
+
+  --ai: var(--ai-dark);
+  --ai-soft: var(--ai-soft-dark);
+  --ai-line: var(--ai-line-dark);
+
+  --gold: var(--gold-dark);
+  --gold-soft: var(--gold-soft-dark);
+  --ok: var(--ok-dark);
+  --ok-soft: var(--ok-soft-dark);
+  --warn: var(--warn-dark);
+  --warn-soft: var(--warn-soft-dark);
+  --danger: var(--danger-dark);
+  --danger-soft: var(--danger-soft-dark);
+
+  --glass: var(--glass-dark);
+  --glass-line: var(--glass-line-dark);
+  --scrim: var(--scrim-dark);
+
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 30px -16px rgba(0, 0, 0, 0.7);
+  --shadow-2: 0 2px 8px rgba(0, 0, 0, 0.45), 0 28px 60px -24px rgba(0, 0, 0, 0.85);
+  --shadow-3: 0 36px 90px -28px rgba(0, 0, 0, 0.95);
+  --shadow-accent: 0 12px 30px -12px rgba(255, 106, 72, 0.55);
+
+  color-scheme: dark;
+}
+
+/* 减少动态效果（系统设置或应用内开关） */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-1: 1ms;
+    --dur-2: 1ms;
+    --dur-3: 1ms;
+    --dur-4: 1ms;
+    --dur-5: 1ms;
+  }
+}
+
+:root[data-motion="reduced"] {
+  --dur-1: 1ms;
+  --dur-2: 1ms;
+  --dur-3: 1ms;
+  --dur-4: 1ms;
+  --dur-5: 1ms;
+}

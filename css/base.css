@@ -1,0 +1,526 @@
+/* =========================================================
+   基础层：重置、排版、应用外壳
+   ========================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  letter-spacing: var(--tracking-normal);
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+  transition: background-color var(--dur-3) var(--ease-out),
+    color var(--dur-3) var(--ease-out);
+}
+
+input,
+textarea,
+select,
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+textarea {
+  resize: none;
+}
+
+/* 隐藏浏览器自带的搜索清除按钮，使用应用内统一的清除按钮 */
+input[type="search"]::-webkit-search-decoration,
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-results-button,
+input[type="search"]::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+  display: none;
+}
+
+button {
+  cursor: pointer;
+  text-align: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+svg {
+  display: block;
+  flex: none;
+}
+
+/* 图标默认尺寸：具体组件可用更高优先级的规则覆盖 */
+button svg {
+  width: 18px;
+  height: 18px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--r-xs);
+}
+
+/* 允许在内容区选择文本 */
+.selectable,
+input,
+textarea {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* ---------- 排版工具 ---------- */
+.serif {
+  font-family: var(--font-display);
+}
+
+.mono,
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "zero" 0;
+}
+
+.num {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.eyebrow {
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- 环境氛围 ---------- */
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 60% at 50% -10%, var(--accent-soft), transparent 62%),
+    radial-gradient(90% 50% at 100% 0%, var(--ai-soft), transparent 58%);
+  opacity: 0.75;
+}
+
+/* 纸面颗粒 */
+.ambient::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  mix-blend-mode: overlay;
+}
+
+:root[data-theme="dark"] .ambient::after {
+  opacity: 0.05;
+}
+
+/* ---------- 应用外壳 ---------- */
+.app {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-base);
+  display: flex;
+  justify-content: center;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  height: 100%;
+}
+
+.view {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  padding-bottom: var(--view-pad-bottom);
+  scrollbar-width: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 10px, 0);
+  transition: opacity var(--dur-3) var(--ease-out),
+    transform var(--dur-4) var(--ease-out), visibility 0s linear var(--dur-3);
+}
+
+.view::-webkit-scrollbar {
+  display: none;
+}
+
+.view.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity var(--dur-3) var(--ease-out),
+    transform var(--dur-4) var(--ease-out), visibility 0s;
+}
+
+.view.is-leaving {
+  opacity: 0;
+  transform: translate3d(0, -6px, 0);
+}
+
+.container {
+  padding-inline: var(--gutter);
+  max-width: var(--content-max);
+  margin-inline: auto;
+}
+
+/* ---------- 顶部大标题（Hero） ---------- */
+/* .hero 本身不生成盒子：让吸顶栏以整个视图为容器，滚动全程保持吸顶 */
+.hero {
+  display: contents;
+}
+
+.hero__bar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: calc(52px + var(--safe-top));
+  padding-top: var(--safe-top);
+  padding-inline: var(--gutter);
+}
+
+.hero__bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--glass);
+  -webkit-backdrop-filter: saturate(1.6) blur(22px);
+  backdrop-filter: saturate(1.6) blur(22px);
+  border-bottom: 1px solid var(--line);
+  opacity: var(--hero-progress, 0);
+  transition: opacity var(--dur-2) linear;
+  pointer-events: none;
+}
+
+.hero__compact {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: 600;
+  letter-spacing: var(--tracking-snug);
+  opacity: var(--hero-progress, 0);
+  transform: translate3d(0, calc((1 - var(--hero-progress, 0)) * 8px), 0);
+  transition: opacity var(--dur-2) linear, transform var(--dur-2) linear;
+  pointer-events: none;
+}
+
+.hero__spacer {
+  flex: 1;
+}
+
+.hero__actions {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.hero__head {
+  padding: 6px var(--gutter) 0;
+  max-width: var(--content-max);
+  margin-inline: auto;
+}
+
+.hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: 6px;
+  opacity: calc(1 - var(--hero-progress, 0) * 0.9);
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  transform-origin: left top;
+  transform: translate3d(0, calc(var(--hero-progress, 0) * -14px), 0)
+    scale(calc(1 - var(--hero-progress, 0) * 0.1));
+  opacity: calc(1 - var(--hero-progress, 0) * 0.55);
+  will-change: transform, opacity;
+}
+
+.hero__sub {
+  margin-top: 10px;
+  max-width: 34ch;
+  color: var(--ink-2);
+  font-size: var(--text-base);
+  line-height: var(--leading-snug);
+}
+
+.hero__head + .container,
+.hero + .container {
+  margin-top: var(--space-5);
+}
+
+/* ---------- 底部导航 ---------- */
+.tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--z-tabbar);
+  display: flex;
+  justify-content: center;
+  padding: 0 var(--space-3) calc(var(--safe-bottom) + 10px);
+  pointer-events: none;
+}
+
+.tabbar__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: 100%;
+  max-width: 420px;
+  height: var(--tabbar-h);
+  padding: 6px;
+  pointer-events: auto;
+  background: var(--glass);
+  -webkit-backdrop-filter: saturate(1.7) blur(26px);
+  backdrop-filter: saturate(1.7) blur(26px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-2xl);
+  box-shadow: var(--shadow-2);
+}
+
+.tabbar__pill {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: calc((100% - 12px) / 4);
+  height: calc(100% - 12px);
+  border-radius: calc(var(--r-2xl) - 7px);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transform: translate3d(calc(var(--tab-index, 0) * 100%), 0, 0);
+  transition: transform var(--dur-4) var(--ease-spring);
+  pointer-events: none;
+}
+
+.tab {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border-radius: calc(var(--r-2xl) - 7px);
+  color: var(--ink-3);
+  transition: color var(--dur-2) var(--ease-out);
+}
+
+.tab__icon {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  transition: transform var(--dur-3) var(--ease-spring);
+}
+
+.tab__icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.tab__label {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+.tab.is-active {
+  color: var(--ink);
+}
+
+.tab.is-active .tab__icon {
+  transform: translate3d(0, -1px, 0) scale(1.08);
+  color: var(--accent);
+}
+
+.tab:active .tab__icon {
+  transform: scale(0.88);
+}
+
+/* ---------- 浮层容器 ---------- */
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-layer);
+  pointer-events: none;
+}
+
+.layer > * {
+  pointer-events: auto;
+}
+
+.toasts {
+  position: fixed;
+  top: calc(var(--safe-top) + 12px);
+  left: 0;
+  right: 0;
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+/* ---------- 启动遮罩 ---------- */
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-boot);
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  transition: opacity var(--dur-4) var(--ease-out), visibility 0s linear var(--dur-4);
+}
+
+.boot.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.boot__mark {
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  background: var(--ink);
+  position: relative;
+  animation: bootPulse 1.4s var(--ease-in-out) infinite;
+}
+
+.boot__mark::after {
+  content: "";
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ---------- 大屏适配：桌面端居中成"纸张" ---------- */
+@media (min-width: 900px) {
+  :root {
+    --gutter: 32px;
+  }
+
+  .stage {
+    max-width: 720px;
+    border-inline: 1px solid var(--line);
+    background: color-mix(in oklab, var(--bg) 92%, var(--surface));
+  }
+}
+
+/* 横屏矮视口（手机横置）压缩标题 */
+@media (max-height: 460px) {
+  .hero__sub {
+    display: none;
+  }
+  .hero__title {
+    font-size: 1.75rem;
+  }
+}

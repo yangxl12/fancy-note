@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fancy Note · 浮光</title>
+  <meta name="description" content="把念头留住，把事情做完。待办、随手记、科学名言与 AI 助手，离线可用的精品 PWA。">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F7F5F0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0C0C0E" media="(prefers-color-scheme: dark)">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="浮光">
+  <meta name="format-detection" content="telephone=no">
+
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/views.css">
+  <link rel="stylesheet" href="./css/motion.css">
+
+  <script>
+    // 首帧前确定主题与语言，避免闪烁
+    (function () {
+      try {
+        var stored = localStorage.getItem('fn.theme');
+        var mode = stored === 'light' || stored === 'dark' ? stored : 'system';
+        var sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = mode === 'system' ? sys : mode;
+        document.documentElement.dataset.themeMode = mode;
+        var lang = localStorage.getItem('fn.lang');
+        if (lang !== 'en' && lang !== 'zh') {
+          lang = (navigator.language || 'zh').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
+        }
+        document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+        document.documentElement.dataset.lang = lang;
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <div class="app" id="app">
+    <main class="stage" id="stage">
+      <section class="view is-active" id="view-tasks" data-view="tasks" aria-label="待办"></section>
+      <section class="view" id="view-notes" data-view="notes" aria-label="随手记"></section>
+      <section class="view" id="view-daily" data-view="daily" aria-label="每日一言"></section>
+      <section class="view" id="view-me" data-view="me" aria-label="我的"></section>
+    </main>
+
+    <nav class="tabbar" id="tabbar" aria-label="主导航">
+      <div class="tabbar__inner" id="tabbar-inner">
+        <button class="tab is-active" type="button" data-tab="tasks" aria-current="page">
+          <span class="tab__icon" data-icon="check-double"></span>
+          <span class="tab__label" data-i18n="tab.tasks">待办</span>
+        </button>
+        <button class="tab" type="button" data-tab="notes">
+          <span class="tab__icon" data-icon="note"></span>
+          <span class="tab__label" data-i18n="tab.notes">随手记</span>
+        </button>
+        <button class="tab" type="button" data-tab="daily">
+          <span class="tab__icon" data-icon="spark"></span>
+          <span class="tab__label" data-i18n="tab.daily">每日</span>
+        </button>
+        <button class="tab" type="button" data-tab="me">
+          <span class="tab__icon" data-icon="person"></span>
+          <span class="tab__label" data-i18n="tab.me">我的</span>
+        </button>
+        <span class="tabbar__pill" id="tabbar-pill" aria-hidden="true"></span>
+      </div>
+    </nav>
+  </div>
+
+  <div class="layer" id="layer-sheet"></div>
+  <div class="layer" id="layer-dialog"></div>
+  <div class="toasts" id="layer-toast" role="status" aria-live="polite"></div>
+
+  <div class="boot" id="boot" aria-hidden="true">
+    <div class="boot__mark"></div>
+  </div>
+
+  <noscript>
+    <div style="padding:32px;font:16px/1.6 system-ui,sans-serif;text-align:center">
+      Fancy Note 需要启用 JavaScript 才能运行。
+    </div>
+  </noscript>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
